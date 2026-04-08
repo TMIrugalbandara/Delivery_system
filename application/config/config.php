@@ -9,7 +9,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 // ── Base URL ──────────────────────────────────────────────────
 // Set this to your server URL, e.g. 'http://localhost/kotaxi/'
-$config['base_url'] = 'http://localhost/kotaxi/index.php';
+$config['base_url'] = 'http://localhost/delivery_system/index.php/';
 
 // ── Index Page ────────────────────────────────────────────────
 // Set to '' when using .htaccess rewrite

@@ -5,6 +5,7 @@ class Tracking_model extends CI_Model
 {
     protected $table = 'tracking_history';
 
+    /** Insert a tracking history row. Expects agent_id in $data. */
     public function add_history($data)
     {
         $data['created_at'] = date('Y-m-d H:i:s');
@@ -20,6 +21,24 @@ class Tracking_model extends CI_Model
         $this->db->join('branches b', 'b.id = th.branch_id',  'left');
         $this->db->where('th.package_id', $package_id);
         $this->db->order_by('th.created_at', 'ASC');
+        return $this->db->get()->result_array();
+    }
+
+    /**
+     * Get history filtered by agent_id (for agent-scoped reporting).
+     */
+    public function get_all($agent_id = NULL, $limit = 100, $offset = 0)
+    {
+        $this->db->select('th.*, u.full_name AS updated_by_name, b.name AS branch_name, p.tracking_number');
+        $this->db->from($this->table . ' th');
+        $this->db->join('users u',    'u.id = th.updated_by',  'left');
+        $this->db->join('branches b', 'b.id = th.branch_id',   'left');
+        $this->db->join('packages p', 'p.id = th.package_id',  'left');
+        if ($agent_id !== NULL) {
+            $this->db->where('th.agent_id', $agent_id);
+        }
+        $this->db->order_by('th.created_at', 'DESC');
+        $this->db->limit($limit, $offset);
         return $this->db->get()->result_array();
     }
 

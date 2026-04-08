@@ -35,12 +35,8 @@ $route['admin/users/add/post']        = 'AdminController/add_user_post';
 $route['admin/reports']               = 'AdminController/reports';
 $route['admin/sms-logs']              = 'AdminController/sms_logs';
 
-// ── Package ───────────────────────────────────────────────────
-$route['package/add']              = 'PackageController/add';
-$route['package/add/post']         = 'PackageController/add_post';
-$route['package/list']             = 'PackageController/index';
-$route['package/view/(:num)']      = 'PackageController/view/$1';
-$route['package/status/(:num)/post'] = 'PackageController/update_status_post/$1';
+// ── Package (handled by AdminController) ──────────────────────
+// All package routes go through admin/packages/*
 
 // ── Driver ────────────────────────────────────────────────────
 $route['driver']                     = 'DriverController/dashboard';
